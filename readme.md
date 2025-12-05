@@ -36,3 +36,13 @@ DbCommand (→ Query SQL + Parameter)
 ### Planetary_Scientist__Planet
 - planetary_scientist_id: INT
 - planet_id: INT
+
+
+## Structure de l'app
+
+### Models
+Representation des éléments de l'application sous forme POCO.
+
+### Repositories
+Classe "service" qui expose les actions possible sur les données.
+  
