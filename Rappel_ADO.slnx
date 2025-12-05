@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/Éléments de solution/">
+    <File Path="init-db.sql" />
+    <File Path="readme.md" />
+  </Folder>
+  <Project Path="Rappel_ADO.App/Rappel_ADO.App.csproj" />
+</Solution>
