@@ -41,7 +41,10 @@ using (DbConnection astroConnection = new SqlConnection(CONNECTION_STRING))
     }
     Console.WriteLine();
 
+    Console.WriteLine("Système solaire et ses planètes + étoiles");
 
+    SolarSystem? ss = solarSystemRepository.GetById(1);
+    Console.WriteLine();
 
 
 
