@@ -8,11 +8,17 @@
         public int Id { get; set; }
         public string Name { get; set; }
 
+        public IEnumerable<Planet>? Planets { get; set; }
+        public IEnumerable<Star>? Stars { get; set; }
+
+
         // Ctor pour les éléments créer dans l'app
         public SolarSystem(string name)
         {
             Id = -1;
             Name = name;
+            Planets = null;
+            Stars = null;
         }
 
         // Ctor pour la récuperation depuis la DB
@@ -20,6 +26,8 @@
         {
             Id = id;
             Name = name;
+            Planets = null;
+            Stars = null;
         }
     }
 }
