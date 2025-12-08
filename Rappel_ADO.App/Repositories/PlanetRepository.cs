@@ -31,7 +31,7 @@ public class PlanetRepository
     public Planet Insert(Planet planet)
     {
         string query = "INSERT INTO [planet] ([name], [desc], [nb_moon], [discovery_date])" +
-                       " OUTPUT [name], [desc], [nb_moon], [discovery_date]" +
+                       " OUTPUT [inserted].[id], [inserted].[name], [inserted].[desc], [inserted].[nb_moon], [inserted].[discovery_date]" +
                        " VALUES (@Name, @Desc, @NbMoon, @DiscoveryDate);";
 
         return _dbConnection.QuerySingle<Planet>(query, planet);

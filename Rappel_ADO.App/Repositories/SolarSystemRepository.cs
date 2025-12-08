@@ -73,7 +73,7 @@ namespace Rappel_ADO.App.Repositories
             using DbCommand cmd = _dbConnection.CreateCommand();
 
             cmd.CommandText = "INSERT INTO [solar_system] ([name])" +
-                              " OUTPUT [id], [name]" +
+                              " OUTPUT [inserted].[id], [inserted].[name]" +
                               " VALUES (@NameParam);";
             cmd.CommandType = CommandType.Text;
 

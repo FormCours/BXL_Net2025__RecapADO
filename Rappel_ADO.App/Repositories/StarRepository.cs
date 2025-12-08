@@ -26,7 +26,7 @@ namespace Rappel_ADO.App.Repositories
         public Star Insert(Star star)
         { 
             string query = "INSERT INTO [star] ([name], [is_dead])" +
-                           " OUTPUT [id], [name], [is_dead] AS [isdead]" +
+                           " OUTPUT [inserted].[id], [inserted].[name], [inserted].[is_dead] AS [isdead]" +
                            " VALUES (@Name, @IsDead);";
 
             return _dbConnection.QuerySingle<Star>(query, star);
