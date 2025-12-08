@@ -104,8 +104,8 @@ namespace Rappel_ADO.App.Repositories
             // Requete SQL avec les jointures et les colonnes necessaire à la liste généré par Dapper
             string query = "SELECT ss.*, p.*, s.* " +
                            "FROM [solar_system] ss " +
-                           "    LEFT JOIN [planet] p ON ss.id = p.solar_system_id " +
-                           "    LEFT JOIN [star] s ON ss.id = s.solar_system_id " +
+                                " LEFT JOIN [planet] p ON ss.id = p.solar_system_id " +
+                                " LEFT JOIN [star] s ON ss.id = s.solar_system_id " +
                            "WHERE ss.id = @id;";
 
             // Execution de la requete (via Dapper)

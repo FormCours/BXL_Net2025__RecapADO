@@ -27,7 +27,8 @@ using (DbConnection astroConnection = new SqlConnection(CONNECTION_STRING))
     // Méthode du repo "IEnumerable"
     Console.WriteLine("Liste des systemes solaires : ");
     IEnumerable<SolarSystem> solarSystemList = solarSystemRepository.GetAll();
-    foreach (SolarSystem solar in solarSystemList) {
+    foreach (SolarSystem solar in solarSystemList)
+    {
         Console.WriteLine($" - {solar.Name}");
     }
     Console.WriteLine();
@@ -35,16 +36,32 @@ using (DbConnection astroConnection = new SqlConnection(CONNECTION_STRING))
 
     Console.WriteLine("Liste des étoiles : ");
     IEnumerable<Star> starList = starRepository.GetAll();
-    foreach (Star star in  starList)
+    foreach (Star star in starList)
     {
         Console.WriteLine($" - {star.Name} {(star.IsDead ? "Mouru" : "")}");
     }
     Console.WriteLine();
 
-    Console.WriteLine("Système solaire et ses planètes + étoiles");
 
-    SolarSystem? ss = solarSystemRepository.GetById(1);
-    Console.WriteLine();
+    Console.WriteLine("Système solaire et ses planètes + étoiles");
+    SolarSystem? ss = solarSystemRepository.GetById(2);
+    if (ss is not null)
+    {
+        Console.WriteLine($"Trouvé -> {ss.Name} <-");
+
+        Console.WriteLine("Planetes : ");
+        ss.Planets.ForEach((planet) =>
+        {
+            Console.WriteLine($" - {planet.Name}");
+        });
+
+        Console.WriteLine("Étoile : ");
+        ss.Stars.ForEach((star) => Console.WriteLine($" - {star.Name}"));
+    }
+    else
+    {
+        Console.WriteLine("Non trouvé !");
+    }
 
 
 
